@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contador Simple</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin-top: 100px;
+        }
+        .contador {
+            font-size: 80px;
+            margin: 20px;
+            color: #333;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mi Contador Digital</h1>
+    
+    <div class="contador" id="numero">0</div>
+
+    <button onclick="bajar()">Restar</button>
+    <button onclick="subir()">Sumar</button>
+    <button onclick="reiniciar()">Cantidad</button>
+
+    <script>
+        // 1. Creamos la variable que guarda el valor del contador
+        let cantidad = 0;
+
+        // 2. Función para aumentar el número
+        function subir() {
+            cantidad = cantidad + 1; // Suma 1
+            actualizarPantalla();    // Muestra el cambio
+        }
+
+        // 3. Función para disminuir el número
+        function bajar() {
+            cantidad = cantidad - 1; // Resta 1
+            actualizarPantalla();    // Muestra el cambio
+        }
+
+        // 4. Función que conecta el código con lo que ve el usuario
+        function actualizarPantalla() {
+            document.getElementById("numero").innerText = cantidad;
+        }
+    </script>
+
+</body>
+</html>
